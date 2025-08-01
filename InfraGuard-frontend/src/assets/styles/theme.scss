@@ -1,0 +1,74 @@
+// @use '@angular/material' as mat;
+
+// // 1. Define your color palettes
+// $accent: mat.define-palette(mat.$light-blue-palette);
+// $warn: mat.define-palette(mat.$orange-palette);
+// $primary: mat.define-palette(mat.$red-palette);
+
+// // Optional: Custom colors
+// // $primary: mat.define-palette(mat.$blue-grey-palette, 500, 300, 700);
+
+// // 2. Define the theme (light or dark)
+// $custom-theme: mat.define-light-theme((
+//   color: (
+//     primary: $primary,
+//     accent: $accent,
+//     warn: $warn
+//   )
+// ));
+
+// // 3. Include theme styles
+// @include mat.all-component-themes($custom-theme);
+
+
+
+@use '@angular/material' as mat;
+
+// Primary palette using #3fb5a3 as 500
+$my-primary-palette: (
+    50: #e0f3f8,
+    100: #b3e1ec,
+    200: #80cee0,
+    300: #4dbbd4,
+    400: #26adc9,
+    500: #045063, // your main color
+    600: #034859,
+    700: #023f4e,
+    800: #023643,
+    900: #01262f,
+    A100: #80e9ff,
+    A200: #4ddfff,
+    A400: #1ad5ff,
+    A700: #00bfe6,
+    contrast: (
+      50: black,
+      100: black,
+      200: black,
+      300: black,
+      400: white,
+      500: white,
+      600: white,
+      700: white,
+      800: white,
+      900: white,
+      A100: black,
+      A200: black,
+      A400: black,
+      A700: black,
+    )
+);
+
+// Accent palette (optional)
+$my-accent-palette: mat.define-palette(mat.$deep-orange-palette);
+
+// Theme definition
+$infraguard-theme: mat.define-light-theme((
+  color: (
+    primary: mat.define-palette($my-primary-palette),
+    accent: $my-accent-palette,
+    warn: mat.define-palette(mat.$red-palette),
+  )
+));
+
+// Include Angular Material styles
+@include mat.all-component-themes($infraguard-theme);

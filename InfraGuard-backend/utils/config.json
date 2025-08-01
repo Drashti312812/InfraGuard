@@ -1,0 +1,5 @@
+{
+    "port": 5000,
+    "aws_access_key":"ABC",
+    "aws_secret_access_key": "ABC"
+}
